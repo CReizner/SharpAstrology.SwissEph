@@ -1,8 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
-    <LangVersion>14</LangVersion>
+    <TargetFramework>net11.0</TargetFramework>
+    <LangVersion>15</LangVersion>
     <Nullable>enable</Nullable>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <ImplicitUsings>disable</ImplicitUsings>
@@ -16,7 +16,7 @@
     <PackageId>SharpAstrology.SwissEph</PackageId>
     <Version>0.5.2</Version>
     <Authors>Christian Reizner</Authors>
-    <Description>Swiss Ephemeris ported to idiomatic C# (.NET 10). Drop-in successor of SharpAstrology.SwissEph 0.3.0: same SwissEphemeridesService/IEphemerides surface, no native dependencies. Implements SharpAstrology.Base.IEphemerides.</Description>
+    <Description>Swiss Ephemeris ported to idiomatic C# (.NET 11). Drop-in successor of SharpAstrology.SwissEph 0.3.0: same SwissEphemeridesService/IEphemerides surface, no native dependencies. Implements SharpAstrology.Base.IEphemerides.</Description>
     <PackageReleaseNotes>0.5.2: Correct lunar light time and frame bias, true-node coordinate output, positions without Speed, and planetary velocities. Implement topocentric and Speed3 three-position velocities. Add 2,000 C-reference cases for Swiss files and Moshier.</PackageReleaseNotes>
     <PackageProjectUrl>https://github.com/CReizner/SharpAstrology.SwissEph</PackageProjectUrl>
     <RepositoryUrl>https://github.com/CReizner/SharpAstrology.SwissEph</RepositoryUrl>
@@ -26,15 +26,11 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="System.Numerics.Tensors" Version="10.0.7" />
+    <PackageReference Include="System.Numerics.Tensors" Version="11.0.0" />
   </ItemGroup>
 
-  <!-- The floor is only used in a clone of this repository alone, where the sibling project
-       is missing. Packing from the full working copy takes the version of the referenced
-       project instead, so the floor is kept at the version that project currently has.
-       Both ways then produce the same dependency. -->
   <PropertyGroup>
-    <SharpAstrologyBaseVersion>[0.13.0,)</SharpAstrologyBaseVersion>
+    <SharpAstrologyBaseVersion>[0.14.0,)</SharpAstrologyBaseVersion>
   </PropertyGroup>
 
   <ItemGroup Condition="Exists('../SharpAstrology.Base/SharpAstrology.Base.csproj')">
